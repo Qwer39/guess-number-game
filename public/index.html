@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бинарный поиск - Угадываю ваше число</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-robot"></i> Бинарный поиск</h1>
+            <p class="subtitle">Я попробую угадать ваше число, используя алгоритм бинарного поиска!</p>
+        </header>
+
+        <div class="game-container">
+            <div class="game-setup" id="setup-section">
+                <h2><i class="fas fa-sliders-h"></i> Загадайте число</h2>
+                <p>Загадайте любое целое число в указанном диапазоне. Я попробую угадать его с помощью алгоритма бинарного поиска.</p>
+                
+                <div class="form-group">
+                    <label for="min-range">Минимальное число:</label>
+                    <input type="number" id="min-range" value="1" min="-1000" max="1000">
+                </div>
+                <div class="form-group">
+                    <label for="max-range">Максимальное число:</label>
+                    <input type="number" id="max-range" value="100" min="-1000" max="1000">
+                </div>
+                
+                <div class="range-info">
+                    <p>Я буду угадывать число в диапазоне: <span id="range-preview">1-100</span></p>
+                    <p>Максимальное число попыток (бинарный поиск): <span id="max-attempts-preview">7</span></p>
+                </div>
+                
+                <button id="start-game" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Начать игру
+                </button>
+            </div>
+
+            <div class="game-play" id="game-section" style="display: none;">
+                <h2><i class="fas fa-brain"></i> Я угадываю ваше число</h2>
+                
+                <div class="game-info">
+                    <p>Диапазон: <span id="game-range">1-100</span></p>
+                    <p>Попытка: <span id="attempt-count">1</span> из <span id="max-attempts-display">7</span></p>
+                    <p>ID игры: <span id="current-game-id">-</span></p>
+                    <p id="search-range">Текущий диапазон поиска: <span id="current-range">1-100</span></p>
+                </div>
+                
+                <div class="guess-display">
+                    <h3>Мое предположение:</h3>
+                    <div class="guess-number" id="current-guess">50</div>
+                    <p class="guess-question" id="guess-question">Ваше число 50?</p>
+                </div>
+                
+                <div class="feedback-buttons">
+                    <button id="feedback-less" class="btn btn-warning">
+                        <i class="fas fa-arrow-down"></i> Меньше
+                    </button>
+                    <button id="feedback-correct" class="btn btn-success">
+                        <i class="fas fa-check"></i> Угадал!
+                    </button>
+                    <button id="feedback-more" class="btn btn-warning">
+                        <i class="fas fa-arrow-up"></i> Больше
+                    </button>
+                </div>
+                
+                <div class="result" id="result-area">
+                    <h3><i class="fas fa-history"></i> История попыток</h3>
+                    <div id="history"></div>
+                </div>
+                
+                <div class="game-actions">
+                    <button id="restart-game" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Новая игра
+                    </button>
+                    <button id="view-stats" class="btn btn-info">
+                        <i class="fas fa-chart-bar"></i> Статистика
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats" id="stats-section" style="display: none;">
+                <h2><i class="fas fa-chart-pie"></i> Статистика</h2>
+                <div id="stats-content">
+                    <p>Загрузка статистики...</p>
+                </div>
+                <button id="back-to-game" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Вернуться
+                </button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Как это работает?</h3>
+            <ol>
+                <li>Вы загадываете число в указанном диапазоне</li>
+                <li>Я использую <strong>алгоритм бинарного поиска</strong> для угадывания</li>
+                <li>После каждой моей попытки вы отвечаете: "Больше", "Меньше" или "Угадал!"</li>
+                <li>Я сужаю диапазон поиска и делаю новое предположение</li>
+                <li>В худшем случае мне потребуется не более <code>log₂(N)</code> попыток</li>
+            </ol>
+            <p><strong>Пример:</strong> Для диапазона 1-100 мне потребуется не более 7 попыток</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

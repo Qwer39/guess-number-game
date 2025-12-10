@@ -1,0 +1,16 @@
+{
+  "name": "guess-number-game",
+  "version": "1.0.0",
+  "description": "Мини-игра 'Угадай число' на Express.js",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
